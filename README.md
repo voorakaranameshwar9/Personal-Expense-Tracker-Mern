@@ -5,7 +5,7 @@ A full-stack MERN (MongoDB, Express.js, React, Node.js) personal expense trackin
 ---
 
 ## 1. Project Name and Description
-**Ledgerly — Personal Expense Tracker** is a web application built with a Node.js/Express REST backend, MongoDB Atlas (`expense-tracker`) persistence, and a Vite + React frontend. It helps users track money in (`Total income`), money out (`Total expenses`), and remaining balance (`Net balance`) formatted in INR (`₹`), manage transactions through full CRUD operations, and narrow down activity using search and filter controls.
+** Personal Expense Tracker** is a web application built with a Node.js/Express REST backend, MongoDB Atlas (`expense-tracker`) persistence, and a Vite + React frontend. It helps users track money in (`Total income`), money out (`Total expenses`), and remaining balance (`Net balance`) formatted in INR (`₹`), manage transactions through full CRUD operations, and narrow down activity using search and filter controls.
 
 ---
 
