@@ -1,0 +1,169 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #202b25;
+  background: #f6f7f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --green: #2b7657;
+  --green-dark: #1f6045;
+  --muted: #829087;
+  --line: #e8ece8;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+.app-shell { max-width: 1440px; margin: auto; padding: 0 64px; }
+.topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e8ebe7; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #25342c; font: 800 20px "Manrope", sans-serif; letter-spacing: -1px; }
+.brand-mark { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: #e5f1e9; color: var(--green); }
+.brand-period { color: #75b48d; }
+.topbar-right { display: flex; align-items: center; gap: 22px; color: var(--muted); font-size: 12px; }
+.private-badge { display: flex; align-items: center; gap: 8px; }
+.private-badge span { width: 7px; height: 7px; border-radius: 50%; background: #68b58b; box-shadow: 0 0 0 3px #e6f3eb; }
+.help-button, .icon-button { display: grid; place-items: center; padding: 6px; border: 0; color: #849087; background: transparent; }
+main { max-width: 1240px; margin: auto; }
+.welcome-row { padding: 46px 0 30px; display: flex; justify-content: space-between; align-items: end; }
+.eyebrow { margin: 0 0 10px; display: flex; align-items: center; gap: 7px; font-size: 10px; font-weight: 700; letter-spacing: 1.35px; color: #8a9b91; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: 8px; color: #21322a; font: 700 clamp(29px, 3.2vw, 40px)/1.2 "Manrope", sans-serif; letter-spacing: -1.8px; }
+h1 span { color: var(--green); }
+.welcome-copy { color: #849087; font-size: 13px; margin: 0; }
+.month-note { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; padding: 10px 13px; background: white; border: 1px solid var(--line); border-radius: 9px; color: #738078; font-size: 11px; }
+.summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.summary-card { min-height: 145px; padding: 20px 22px; background: #fff; border: 1px solid var(--line); border-radius: 13px; box-shadow: 0 3px 12px #25342c04; }
+.summary-topline { display: flex; align-items: center; justify-content: space-between; }
+.summary-label { font-size: 12px; color: #79867e; font-weight: 500; }
+.summary-icon { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 9px; }
+.summary-card-income .summary-icon { color: #388963; background: #e9f5ed; }
+.summary-card-expense .summary-icon { color: #c97b5e; background: #fbefeb; }
+.summary-card-balance .summary-icon { color: #6684b1; background: #edf2f9; }
+.summary-amount { display: block; margin: 15px 0 4px; font: 700 25px "Manrope", sans-serif; letter-spacing: -.8px; color: #26352c; }
+.summary-caption { font-size: 11px; color: #a0aaa3; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 25px; padding-top: 34px; align-items: start; }
+.activity-panel { min-width: 0; }
+.section-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.section-heading .eyebrow { margin-bottom: 5px; }
+h2 { margin: 0; font: 700 20px "Manrope", sans-serif; letter-spacing: -.5px; }
+.section-heading h2 span { vertical-align: middle; display: inline-grid; place-items: center; margin-left: 5px; min-width: 22px; height: 20px; padding: 0 5px; border-radius: 7px; color: #78877e; background: #e9eeea; font: 600 10px "DM Sans", sans-serif; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; transition: background .15s, transform .15s; }
+.button:disabled { opacity: .6; cursor: wait; }
+.button-primary { padding: 11px 15px; border: 1px solid var(--green); color: white; background: var(--green); font-size: 11px; font-weight: 600; }
+.button-primary:hover:not(:disabled) { background: var(--green-dark); transform: translateY(-1px); }
+.compact-add { padding: 9px 12px; }
+.button-secondary { padding: 9px 13px; background: white; color: var(--green); border: 1px solid #dfe8e1; }
+.filter-bar { display: flex; gap: 8px; align-items: center; padding: 11px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
+.search-field { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 140px; color: #a0aaa3; }
+.search-field input { border: 0; outline: 0; width: 100%; color: #334139; font-size: 11px; background: transparent; }
+.search-field input::placeholder { color: #a3ada6; }
+.search-field button { display: grid; place-items: center; color: #a0aaa3; border: 0; background: transparent; }
+.filter-select { height: 32px; display: flex; align-items: center; gap: 5px; padding: 0 8px; border-left: 1px solid var(--line); color: #919d95; }
+.filter-select select, .filter-select input[type="month"] { max-width: 125px; appearance: none; border: 0; outline: 0; color: #68766d; background: transparent; font-size: 10px; cursor: pointer; }
+.clear-filters { padding: 5px; color: var(--green); border: 0; background: transparent; white-space: nowrap; font-size: 10px; }
+.notice { margin: 12px 0 0; padding: 9px 12px; background: #edf7f0; border-radius: 7px; color: #397650; font-size: 11px; }
+.transaction-list { margin-top: 12px; overflow: hidden; border: 1px solid var(--line); border-radius: 11px; background: white; }
+.transaction-row { min-height: 72px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; border-bottom: 1px solid #eff1ef; }
+.transaction-row:last-child { border-bottom: 0; }
+.transaction-type-icon { width: 36px; height: 36px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 10px; }
+.transaction-type-icon.income { color: #37865d; background: #eaf5ee; }
+.transaction-type-icon.expense { color: #c27a5e; background: #fbefeb; }
+.transaction-main { min-width: 100px; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.transaction-main strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #324038; font-size: 11px; font-weight: 600; }
+.transaction-main span { display: flex; align-items: center; gap: 7px; color: #9aa49d; font-size: 10px; }
+.transaction-main i { width: 3px; height: 3px; border-radius: 50%; background: #bdc5bf; }
+.transaction-note { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0; color: #a0aaa3; font-size: 10px; }
+.transaction-amount { white-space: nowrap; font: 600 12px "Manrope", sans-serif; }
+.transaction-amount.income { color: #36825b; }
+.transaction-amount.expense { color: #344139; }
+.transaction-actions { display: flex; gap: 2px; margin-left: 4px; opacity: .65; }
+.transaction-actions button { padding: 5px; display: grid; place-items: center; border: 0; color: #8b9990; background: transparent; }
+.transaction-actions button:hover:not(:disabled) { color: var(--green); }
+.transaction-actions button:disabled { opacity: .45; }
+.transaction-state { min-height: 220px; margin-top: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; border: 1px dashed #dfe6e0; border-radius: 11px; color: #849087; background: #fff; }
+.transaction-state p { margin: 10px 0 0; font-size: 12px; }
+.transaction-state h3 { margin: 12px 0 0; color: #47574d; font: 600 14px "Manrope", sans-serif; }
+.transaction-state h3 + p { margin-top: 6px; }
+.state-error p { color: #b34e42; }
+.empty-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: #eff4f0; color: var(--green); }
+.spinner { width: 22px; height: 22px; border: 2px solid #dce8df; border-top-color: var(--green); border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.form-panel { padding: 21px; border: 1px solid var(--line); border-radius: 13px; background: #fff; box-shadow: 0 3px 12px #25342c04; }
+.form-heading { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 18px; }
+.form-heading .eyebrow { margin-bottom: 5px; }
+.form-heading h2 { font-size: 17px; }
+.type-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 4px; margin-bottom: 18px; border-radius: 9px; background: #f4f6f4; }
+.type-option { padding: 9px; border: 0; border-radius: 7px; background: transparent; color: #839087; font-size: 11px; }
+.type-option.selected { background: #fff; color: #ba775e; box-shadow: 0 1px 5px #21322a10; font-weight: 600; }
+.type-option.selected.income { color: var(--green); }
+.field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; color: #66746b; font-size: 10px; font-weight: 600; }
+.field em { margin-left: 3px; font-style: normal; font-size: 9px; font-weight: 400; color: #a0aaa3; }
+.field input, .field select, .field textarea { width: 100%; min-width: 0; padding: 10px 11px; border: 1px solid #e6ebe7; border-radius: 7px; outline: 0; background: white; color: #344139; font-size: 11px; }
+.field textarea { resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: #b0b9b2; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: #8fbea1; box-shadow: 0 0 0 3px #eaf5ed; }
+.field [aria-invalid="true"] { border-color: #d58475; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.amount-input { position: relative; }
+.amount-input > span { position: absolute; top: 10px; left: 10px; color: #8c9990; font-size: 11px; }
+.amount-input input { padding-left: 24px; }
+.field-error { color: #b55547; font-size: 9px; font-weight: 400; }
+.form-error { margin: 0 0 10px; color: #b55547; font-size: 10px; }
+.form-submit { width: 100%; margin-top: 2px; }
+.tip-card { display: flex; gap: 10px; margin-top: 14px; padding: 13px; border: 1px solid #eaf0e8; border-radius: 9px; background: #f7faf6; }
+.tip-icon { width: 26px; height: 26px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 8px; background: #e7f2e7; color: #5b9669; }
+.tip-card strong { display: block; margin: 2px 0 4px; color: #536457; font-size: 10px; }
+.tip-card p { margin: 0; color: #8d9a8f; font-size: 10px; line-height: 1.5; }
+footer { max-width: 1240px; margin: 40px auto 0; padding: 18px 0 24px; border-top: 1px solid #e8ebe7; color: #9ba69f; font-size: 10px; }
+footer span { margin-right: 7px; color: #62776a; font: 700 12px "Manrope", sans-serif; }
+
+@media (max-width: 980px) {
+  .app-shell { padding: 0 32px; }
+  .workspace { grid-template-columns: minmax(0, 1fr) 300px; gap: 17px; }
+  .transaction-note { display: none; }
+}
+@media (max-width: 720px) {
+  .app-shell { padding: 0 20px; }
+  .welcome-row { padding-top: 34px; }
+  .workspace { grid-template-columns: 1fr; }
+  .form-panel { grid-row: 1; }
+  .activity-panel { grid-row: 2; }
+  .summary-grid { gap: 9px; }
+  .summary-card { min-height: 120px; padding: 14px; }
+  .summary-amount { font-size: 19px; margin-top: 12px; }
+  .summary-label { font-size: 10px; }
+  .summary-icon { width: 27px; height: 27px; }
+  .form-panel { padding: 18px; }
+  .tip-card { display: none; }
+}
+@media (max-width: 480px) {
+  .app-shell { padding: 0 14px; }
+  .topbar { height: 62px; }
+  .private-badge { font-size: 10px; }
+  .topbar-right { gap: 12px; }
+  .welcome-row { padding: 29px 0 22px; }
+  .welcome-row h1 { font-size: 29px; }
+  .welcome-copy { max-width: 285px; font-size: 12px; line-height: 1.5; }
+  .month-note { display: none; }
+  .summary-grid { grid-template-columns: 1fr; gap: 8px; }
+  .summary-card { min-height: auto; padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .summary-topline { display: contents; }
+  .summary-label { grid-column: 1; }
+  .summary-icon { grid-column: 2; grid-row: 1 / span 2; }
+  .summary-amount { grid-column: 1; font-size: 18px; margin: 4px 0 0; }
+  .summary-caption { display: none; }
+  .workspace { padding-top: 26px; }
+  .filter-bar { flex-wrap: wrap; }
+  .search-field { flex-basis: 100%; padding: 3px 2px 7px; border-bottom: 1px solid var(--line); }
+  .filter-select { border-left: 0; flex: 1; }
+  .filter-select select { max-width: unset; }
+  .clear-filters { margin-left: auto; }
+  .transaction-row { gap: 9px; padding: 11px 9px; }
+  .transaction-type-icon { width: 32px; height: 32px; }
+  .transaction-amount { font-size: 10px; }
+  .transaction-actions { margin-left: 0; }
+  .transaction-actions button { padding: 4px; }
+}
