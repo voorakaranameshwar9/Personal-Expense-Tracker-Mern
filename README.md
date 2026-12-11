@@ -1,4 +1,4 @@
-# Ledgerly — Personal Expense Tracker
+## Personal Expense Tracker
 
 A full-stack MERN (MongoDB, Express.js, React, Node.js) personal expense tracking application designed to record income and expenses, compute real-time balances and summaries, and filter transaction history by month, type, category, and search text.
 
