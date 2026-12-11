@@ -46,36 +46,35 @@ The project is organized into two main application directories plus configuratio
 
 ## 7. Screenshots or a Short Demonstration
 - **Ledgerly Dashboard & Summary View:** Displays `Total income`, `Total expenses`, and `Net balance` formatted in `₹`, alongside the `Transactions` list, search bar, and type/category filters.
-- **Inline Edit & Persistence Flow:** Shows editing a transaction (description, `₹` amount, category, and date) and verifying changes remain in MongoDB Atlas (`expense-tracker`) after reloading (`F5`).
+- **Inline Edit & Persistence Flow:** Shows editing a transaction (description, `₹` amount, category, and date) and confirming changes stay in MongoDB Atlas (`expense-tracker`) after reloading (`F5`).
 
-![alt text](image.png) 
-![alt text](image-1.png)
-![alt text](image-2.png)
+*(Add a short screen-recording link or upload screenshots to a folder in the repo and link them here once added.)*
+
 ---
 
 ## 8. AI Development Experience — How I Used Code0
-I used **Code0 (CodeZero)** inside VS Code as an AI coding and workflow assistant to generate and iterate on MVP features, run project checks, and prepare repository ignore rules and documentation. Rather than accepting generated changes blindly, I reviewed diffs, handled local environment and port fixes directly in PowerShell and MongoDB Atlas, and ran live browser tests against `localhost:5173` and port `5000` to verify real persistence.
+I used **Code0 (CodeZero)** inside VS Code as an AI coding and workflow assistant to build MVP features, run project checks, and prepare repository ignore rules and documentation. I reviewed file diffs, handled local environment and port fixes directly in PowerShell and MongoDB Atlas, and tested the live app in the browser against MongoDB Atlas to verify real behavior.
 
 ---
 
 ## 9. Specific Tasks Where I Used Code0 During Development
 
 1. **MVP Feature Implementation (CRUD, Summaries, and Filters)**
-   - **How Code0 helped:** Generated and connected core transaction CRUD operations, income/expense summary calculations, and search, type, category, and month filter logic across the client and server.
-   - **What I independently verified:** Ran the Express server (port `5000`) and Vite React client (`localhost:5173`) in VS Code terminals, tested creating, editing, filtering, and deleting transactions, and refreshed (`F5`) to confirm persistence in MongoDB Atlas (`expense-tracker`).
-   - **Final outcome:** Working transaction management, summary totals, and filtering in the live app.
+   - **How Code0 helped:** Generated and connected core transaction CRUD routes/UI, income/expense summary calculations, and search, type, category, and month filter logic.
+   - **What I independently verified:** Ran the backend (port `5000`) and Vite frontend (`localhost:5173`) in VS Code terminals, tested creating, editing, filtering, and deleting transactions, and pressed `F5` to confirm persistence in MongoDB Atlas (`expense-tracker`).
+   - **Final outcome:** Working MVP transaction tracking, summaries, and filtering.
 
 2. **Automated Test & Build Checks**
-   - **How Code0 helped:** Executed server tests and client production build steps, surfacing edge cases and plan command guardrails during verification.
-   - **What I independently verified:** Checked the reported test/build output and performed manual live CRUD and reload verification against MongoDB Atlas since live database end-to-end testing was skipped in the automated pass.
+   - **How Code0 helped:** Ran server tests and client production build steps, highlighting edge cases and command guardrails during verification.
+   - **What I independently verified:** Checked the test/build output and ran live CRUD and reload verification against MongoDB Atlas since live database end-to-end testing was skipped in the automated pass.
    - **Final outcome:** Server tests passed (`5/5`) and the client build succeeded alongside verified live app behavior.
 
 3. **Local Environment & Connectivity Troubleshooting**
-   - **How Code0 helped:** Provided environment configuration structure and example setup guidance while working through local development issues.
-   - **What I independently verified:** Added access entries in the MongoDB Atlas IP Access List so the backend could connect, cleared port `5000` `EADDRINUSE` conflicts in PowerShell, and confirmed `.env` and `node_modules` were excluded via `.gitignore` before pushing to GitHub.
-   - **Final outcome:** Clean local startup on ports `5000` and `5173` with reliable MongoDB Atlas connectivity and no secrets committed.
+   - **How Code0 helped:** Provided environment variable examples and configuration guidance during local development.
+   - **What I independently verified:** Updated MongoDB Atlas IP Access List entries so the server could connect, cleared port `5000` `EADDRINUSE` conflicts in PowerShell, and verified `.env` and `node_modules` stayed excluded via `.gitignore`.
+   - **Final outcome:** Reliable local startup on ports `5000` and `5173` with MongoDB Atlas connectivity and no secrets in Git.
 
 4. **Repository Hygiene & Documentation**
    - **How Code0 helped:** Assisted with project documentation structure and ignore rules for local secrets and build artifacts.
-   - **What I independently verified:** Checked `git status` and the public GitHub repository (`voorakaranameshwar9/Personal-Expense-Tracker-Mern` on `main`) to ensure `.env` and `node_modules` were not pushed and `README.md` rendered all required sections cleanly.
-   - **Final outcome:** Public GitHub repository ready for evaluation.
+   - **What I independently verified:** Checked `git status` and the public `main` branch on GitHub (`voorakaranameshwar9/Personal-Expense-Tracker-Mern`) to ensure `.env` and `node_modules` were not pushed and `README.md` rendered cleanly.
+   - **Final outcome:** Clean public repository ready for Frigga Cloud submission.
