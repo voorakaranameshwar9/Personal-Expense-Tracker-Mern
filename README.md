@@ -1,41 +1,43 @@
 # Ledgerly — Personal Expense Tracker
 
-A simple, unauthenticated MERN app for recording income and expenses, reviewing monthly totals, and filtering transaction history by month, type, category, and search text.
+A full-stack MERN (MongoDB, Express.js, React, Node.js) personal expense tracking application designed to record income and expenses, compute real-time balances and summaries, and filter transaction history by month, type, category, and search text.
 
-## Requirements
+---
 
-- Node.js 18 or newer
-- MongoDB running locally or a MongoDB connection URI
+## 1. Project Name and Description
+**Ledgerly — Personal Expense Tracker** is a web application built with a Node.js/Express REST backend, MongoDB Atlas (`expense-tracker`) persistence, and a Vite + React frontend. It helps users track money in (`Total income`), money out (`Total expenses`), and remaining balance (`Net balance`) formatted in INR (`₹`), manage transactions through full CRUD operations, and narrow down activity using search and filter controls.
 
-## Run locally
+---
 
-1. Configure the API:
-   ```powershell
-   Copy-Item server\.env.example server\.env
-   ```
-   Set `MONGODB_URI` in `server\.env` if MongoDB is not using the local default.
-2. Install and start the API:
-   ```powershell
-   npm install --prefix server
-   npm run dev --prefix server
-   ```
-   The API listens on `http://localhost:5000` by default.
-3. Configure and start the client in a second terminal:
-   ```powershell
-   Copy-Item client\.env.example client\.env
-   npm install --prefix client
-   npm run dev --prefix client
-   ```
-   Open the Vite URL shown in the terminal. The client API base URL can be changed with `VITE_API_URL`.
+## 2. Features and Functionality
+- **Financial Summary Cards:** Displays live `Total income`, `Total expenses`, and `Net balance` calculations based on stored transactions.
+- **Full Transaction CRUD:** Create new income or expense entries, view transaction history, edit existing records inline, and delete entries.
+- **Search and Multi-Facet Filtering:** Filter transactions by keyword search, transaction type (`Expense` / `Income`), category (such as `Food`), and month.
+- **Persistent Cloud Storage:** Stores records in MongoDB Atlas under the `expense-tracker` database so data persists across page reloads (`F5`).
+- **Error and Validation Handling:** Validates inputs and handles API/server error states cleanly.
 
-## API
+---
 
-- `GET /api/health` — API and database connection status
-- `GET /api/transactions?month=2026-12&type=expense&category=Food&search=market` — matching transactions and totals; `month` is optional and uses `YYYY-MM`
-- `POST /api/transactions` — create a transaction
-- `PUT /api/transactions/:id` — update a transaction
-- `DELETE /api/transactions/:id` — delete a transaction
+## 3. Technologies Used
+- **Frontend:** React, Vite, JavaScript, HTML5, CSS3
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB Atlas (Mongoose / MongoDB driver)
+- **Tooling & Environment:** VS Code, PowerShell, Git & GitHub, CodeZero (Code0)
 
-Allowed categories: Food, Rent, Travel, Bills, Salary, Entertainment, Other. Amounts must be positive and transaction type must be `income` or `expense`.
+---
 
-Run backend tests with `npm test --prefix server` and create the production client bundle with `npm run build --prefix client`.
+## 4. Application Architecture
+The project is organized into two main application directories plus configuration and documentation files:
+
+- **Client (`client/` — Vite + React on `http://localhost:5173`):** Renders the dashboard header, summary cards, search/filter bar, transaction list, add/edit form panel, and client-side state updates.
+- **Server (`server/` — Node.js + Express on `http://localhost:5000`):** Exposes REST API endpoints for transactions, handles request validation and error responses, and connects to MongoDB Atlas.
+- **Database (`MongoDB Atlas` — `expense-tracker`):** Persists transaction documents (`type`, `description`, `amount`, `category`, `date`, and timestamps).
+
+```text
+[ React / Vite Client (:5173) ]
+          │  HTTP (REST API)
+          ▼
+[ Express / Node Server (:5000) ]
+          │  Mongoose / MongoDB Driver
+          ▼
+[ MongoDB Atlas (expense-tracker) ]
